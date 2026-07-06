@@ -117,11 +117,13 @@ export default function Navbar() {
         className="
           max-w-7xl
           mx-auto
-          h-20
-          px-6
+          h-16
+          px-4
           flex
           items-center
           justify-between
+          sm:h-20
+          sm:px-6
         "
       >
         {/* Logo */}
@@ -129,9 +131,10 @@ export default function Navbar() {
         <Link
           to="/"
           className="
-            text-3xl
+            text-2xl
             font-extrabold
             tracking-tight
+            sm:text-3xl
           "
         >
           <span className="text-blue-600">
@@ -342,6 +345,7 @@ export default function Navbar() {
 
         <button
           onClick={() => setMenuOpen(!menuOpen)}
+          aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
           className="
             md:hidden
             w-10
@@ -424,10 +428,40 @@ export default function Navbar() {
             className="
               px-6
               py-5
-              space-y-3
+              space-y-4
             "
           >
-                      {user ? (
+            <div className="grid grid-cols-2 gap-3">
+              <Link
+                to="/wishlist"
+                onClick={() => setMenuOpen(false)}
+                className="flex items-center justify-center gap-2 rounded-xl bg-gray-100 py-3 font-medium transition hover:bg-gray-200 dark:bg-slate-800 dark:hover:bg-slate-700"
+              >
+                <FaHeart className={wishlist.length ? "text-red-500" : ""} />
+                Wishlist
+                {wishlist.length > 0 && (
+                  <span className="rounded-full bg-red-500 px-2 py-0.5 text-xs text-white">
+                    {wishlist.length}
+                  </span>
+                )}
+              </Link>
+
+              <Link
+                to="/cart"
+                onClick={() => setMenuOpen(false)}
+                className="flex items-center justify-center gap-2 rounded-xl bg-gray-100 py-3 font-medium transition hover:bg-gray-200 dark:bg-slate-800 dark:hover:bg-slate-700"
+              >
+                <FaShoppingCart />
+                Cart
+                {totalQty > 0 && (
+                  <span className="rounded-full bg-blue-600 px-2 py-0.5 text-xs text-white">
+                    {totalQty}
+                  </span>
+                )}
+              </Link>
+            </div>
+
+            {user ? (
               <>
                 <p className="font-semibold dark:text-white">
                   👋 {user.name}

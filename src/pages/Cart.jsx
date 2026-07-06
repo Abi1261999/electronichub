@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { motion } from "framer-motion";
 import {
   FaTrash,
   FaMinus,
@@ -23,60 +24,58 @@ export default function Cart() {
 
   if (cart.length === 0) {
     return (
-      <section className="py-20">
-        <div className="max-w-4xl mx-auto text-center">
+      <section className="px-6 py-20">
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5 }}
+          className="mx-auto max-w-4xl text-center"
+        >
 
-          <h1 className="text-4xl font-bold">
+          <h1 className="text-3xl font-bold text-slate-900 dark:text-white sm:text-4xl">
             Your Cart is Empty
           </h1>
 
-          <p className="text-gray-500 mt-4">
+          <p className="mt-4 text-gray-500 dark:text-gray-300">
             Looks like you haven't added any products yet.
           </p>
 
           <Link
             to="/products"
-            className="inline-block mt-8 bg-blue-600 text-white px-8 py-3 rounded-xl hover:bg-blue-700"
+            className="mt-8 inline-block rounded-xl bg-blue-600 px-8 py-3 text-white transition hover:-translate-y-1 hover:bg-blue-700"
           >
             Continue Shopping
           </Link>
-
-        </div>
+        </motion.div>
       </section>
     );
   }
 
   return (
-    <section className="py-16">
-
-      <div className="max-w-7xl mx-auto px-6">
-
-        <h1 className="text-4xl font-bold mb-10">
+    <section className="py-10 sm:py-14 lg:py-16">
+      <div className="mx-auto max-w-7xl px-6">
+        <h1 className="mb-8 text-center text-3xl font-bold text-slate-900 dark:text-white sm:text-4xl lg:mb-10 lg:text-left">
           Shopping Cart
         </h1>
 
-        <div className="grid lg:grid-cols-3 gap-10">
-
-          {/* Cart Items */}
-
+        <div className="grid gap-8 lg:grid-cols-3 lg:gap-10">
           <div className="lg:col-span-2 space-y-6">
-
-            {cart.map((item) => (
-
-              <div
+            {cart.map((item, index) => (
+              <motion.div
                 key={item.id}
-                className="flex flex-col md:flex-row items-center gap-6 bg-white shadow rounded-2xl p-5"
+                initial={{ opacity: 0, y: 24 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.4, delay: index * 0.08 }}
+                className="flex flex-col gap-5 rounded-2xl bg-white p-5 text-center shadow transition hover:shadow-lg dark:bg-slate-800 sm:flex-row sm:items-center sm:text-left"
               >
-
                 <img
                   src={item.image}
                   alt={item.name}
-                  className="w-40 h-40 object-cover rounded-xl"
+                  className="mx-auto h-40 w-full rounded-xl object-cover sm:mx-0 sm:w-40"
                 />
 
                 <div className="flex-1">
-
-                  <h2 className="text-2xl font-semibold">
+                  <h2 className="text-2xl font-semibold text-slate-900 dark:text-white">
                     {item.name}
                   </h2>
 
@@ -84,19 +83,16 @@ export default function Cart() {
                     {item.category}
                   </p>
 
-                  <p className="text-2xl font-bold mt-3">
+                  <p className="mt-3 text-2xl font-bold text-slate-900 dark:text-white">
                     ₹{item.price}
                   </p>
 
-                  {/* Quantity */}
-
-                  <div className="flex items-center gap-3 mt-5">
-
+                  <div className="mt-5 flex items-center justify-center gap-3 sm:justify-start">
                     <button
                       onClick={() =>
                         decreaseQuantity(item.id)
                       }
-                      className="bg-gray-200 p-2 rounded"
+                      className="rounded bg-gray-200 p-2 transition hover:bg-blue-600 hover:text-white dark:bg-slate-700 dark:text-white"
                     >
                       <FaMinus />
                     </button>
@@ -109,39 +105,36 @@ export default function Cart() {
                       onClick={() =>
                         increaseQuantity(item.id)
                       }
-                      className="bg-gray-200 p-2 rounded"
+                      className="rounded bg-gray-200 p-2 transition hover:bg-blue-600 hover:text-white dark:bg-slate-700 dark:text-white"
                     >
                       <FaPlus />
                     </button>
-
                   </div>
-
                 </div>
 
                 <button
                   onClick={() =>
                     removeFromCart(item.id)
                   }
-                  className="text-red-500 text-2xl"
+                  className="self-center rounded-full p-3 text-2xl text-red-500 transition hover:bg-red-50 dark:hover:bg-red-950/40"
                 >
                   <FaTrash />
                 </button>
-
-              </div>
-
+              </motion.div>
             ))}
-
           </div>
 
-          {/* Summary */}
-
-          <div className="bg-white shadow rounded-2xl p-6 h-fit">
-
-            <h2 className="text-2xl font-bold mb-6">
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.45 }}
+            className="h-fit rounded-2xl bg-white p-6 shadow dark:bg-slate-800 lg:sticky lg:top-24"
+          >
+            <h2 className="mb-6 text-2xl font-bold text-slate-900 dark:text-white">
               Order Summary
             </h2>
 
-            <div className="flex justify-between mb-4">
+            <div className="mb-4 flex justify-between text-gray-600 dark:text-gray-300">
               <span>Total Items</span>
 
               <span>
@@ -153,8 +146,7 @@ export default function Cart() {
               </span>
             </div>
 
-            <div className="flex justify-between text-xl font-bold">
-
+            <div className="flex justify-between text-xl font-bold text-slate-900 dark:text-white">
               <span>Total</span>
 
               <span>
@@ -163,25 +155,19 @@ export default function Cart() {
 
             </div>
 
-            <button
-              className="mt-8 w-full bg-green-600 hover:bg-green-700 text-white py-3 rounded-xl"
-            >
+            <button className="mt-8 w-full rounded-xl bg-green-600 py-3 text-white transition hover:-translate-y-1 hover:bg-green-700">
               Proceed to Checkout
             </button>
 
             <button
               onClick={clearCart}
-              className="mt-4 w-full bg-red-500 hover:bg-red-600 text-white py-3 rounded-xl"
+              className="mt-4 w-full rounded-xl bg-red-500 py-3 text-white transition hover:-translate-y-1 hover:bg-red-600"
             >
               Clear Cart
             </button>
-
-          </div>
-
+          </motion.div>
         </div>
-
       </div>
-
     </section>
   );
 }

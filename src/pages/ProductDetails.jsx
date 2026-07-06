@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import { useParams } from "react-router-dom";
 import { motion } from "framer-motion";
 import {
@@ -13,6 +13,11 @@ import { toast } from "react-toastify";
 import products from "../data/products";
 import { useCart } from "../context/CartContext";
 import { useWishlist } from "../context/WishlistContext";
+
+const fadeUp = {
+  hidden: { opacity: 0, y: 28 },
+  visible: { opacity: 1, y: 0 },
+};
 
 export default function ProductDetails() {
   const { id } = useParams();
@@ -32,19 +37,15 @@ export default function ProductDetails() {
 
   if (!product) {
     return (
-      <div className="text-center py-20 text-3xl font-bold">
+      <div className="px-6 py-20 text-center text-3xl font-bold">
         Product Not Found
       </div>
     );
   }
 
-  const discount = useMemo(() => {
-    return Math.round(
-      ((product.originalPrice - product.price) /
-        product.originalPrice) *
-        100
-    );
-  }, [product]);
+  const discount = Math.round(
+    ((product.originalPrice - product.price) / product.originalPrice) * 100
+  );
 
   const handleAddToCart = () => {
     for (let i = 0; i < quantity; i++) {
@@ -67,55 +68,53 @@ export default function ProductDetails() {
   };
 
   return (
-    <section className="py-16">
-
+    <section className="overflow-hidden py-10 sm:py-14 lg:py-16">
       <div className="max-w-7xl mx-auto px-6">
-
-        <div className="grid lg:grid-cols-2 gap-16 items-center">
-
-          {/* Product Image */}
-
+        <div className="grid items-start gap-10 lg:grid-cols-2 lg:gap-16">
           <motion.div
             initial={{
               opacity: 0,
-              x: -60,
+              x: -40,
             }}
             animate={{
               opacity: 1,
               x: 0,
             }}
+            transition={{ duration: 0.6 }}
+            className="relative"
           >
-            <img
-              src={product.image}
-              alt={product.name}
-              className="rounded-3xl shadow-2xl w-full hover:scale-105 transition duration-500"
-            />
+            <div className="absolute -inset-4 -z-10 rounded-[2rem] bg-blue-100/70 blur-3xl dark:bg-blue-900/30" />
+
+            <div className="overflow-hidden rounded-3xl bg-white p-3 shadow-2xl dark:bg-slate-800">
+              <img
+                src={product.image}
+                alt={product.name}
+                className="aspect-square w-full rounded-2xl object-cover transition duration-700 hover:scale-105 sm:aspect-[4/3] lg:aspect-square"
+              />
+            </div>
           </motion.div>
 
-          {/* Product Details */}
-
           <motion.div
             initial={{
               opacity: 0,
-              x: 60,
+              x: 40,
             }}
             animate={{
               opacity: 1,
               x: 0,
             }}
+            transition={{ duration: 0.6 }}
+            className="lg:pt-4"
           >
-            <p className="text-blue-600 font-semibold uppercase">
+            <p className="text-sm font-semibold uppercase tracking-[0.25em] text-blue-600">
               {product.category}
             </p>
 
-            <h1 className="text-5xl font-bold mt-3">
+            <h1 className="mt-3 text-4xl font-bold leading-tight text-slate-900 dark:text-white sm:text-5xl">
               {product.name}
             </h1>
 
-            {/* Rating */}
-
-            <div className="flex items-center gap-2 mt-5">
-
+            <div className="mt-5 flex flex-wrap items-center gap-2">
               <FaStar className="text-yellow-400" />
 
               <span className="font-semibold">
@@ -128,11 +127,8 @@ export default function ProductDetails() {
 
             </div>
 
-            {/* Price */}
-
-            <div className="flex items-center gap-5 mt-8">
-
-              <span className="text-4xl font-bold">
+            <div className="mt-8 flex flex-wrap items-center gap-4 sm:gap-5">
+              <span className="text-4xl font-bold text-slate-900 dark:text-white">
                 ₹{product.price}
               </span>
 
@@ -146,33 +142,27 @@ export default function ProductDetails() {
 
             </div>
 
-            {/* Description */}
-
-            <p className="mt-8 text-gray-600 leading-8">
+            <p className="mt-8 max-w-2xl text-gray-600 leading-8 dark:text-gray-300">
               {product.description}
             </p>
 
-            {/* Quantity */}
-
-            <div className="flex items-center gap-5 mt-10">
-
-              <h3 className="font-semibold">
+            <div className="mt-10 flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-5">
+              <h3 className="font-semibold text-slate-900 dark:text-white">
                 Quantity
               </h3>
 
-              <div className="flex items-center gap-3">
-
+              <div className="flex w-fit items-center gap-3 rounded-2xl bg-gray-100 p-2 dark:bg-slate-800">
                 <button
                   onClick={() =>
                     quantity > 1 &&
                     setQuantity(quantity - 1)
                   }
-                  className="bg-gray-200 p-3 rounded-lg"
+                  className="rounded-xl bg-white p-3 text-slate-700 shadow-sm transition hover:bg-blue-600 hover:text-white dark:bg-slate-700 dark:text-white"
                 >
                   <FaMinus />
                 </button>
 
-                <span className="text-xl font-bold">
+                <span className="min-w-8 text-center text-xl font-bold dark:text-white">
                   {quantity}
                 </span>
 
@@ -180,22 +170,17 @@ export default function ProductDetails() {
                   onClick={() =>
                     setQuantity(quantity + 1)
                   }
-                  className="bg-gray-200 p-3 rounded-lg"
+                  className="rounded-xl bg-white p-3 text-slate-700 shadow-sm transition hover:bg-blue-600 hover:text-white dark:bg-slate-700 dark:text-white"
                 >
                   <FaPlus />
                 </button>
-
               </div>
-
             </div>
 
-            {/* Buttons */}
-
-            <div className="flex gap-5 mt-12">
-
+            <div className="mt-10 flex flex-col gap-4 sm:flex-row">
               <button
                 onClick={handleAddToCart}
-                className="flex-1 bg-blue-600 hover:bg-blue-700 text-white py-4 rounded-xl flex justify-center items-center gap-3"
+                className="flex flex-1 items-center justify-center gap-3 rounded-xl bg-blue-600 py-4 font-semibold text-white shadow-lg shadow-blue-600/20 transition-all duration-300 hover:-translate-y-1 hover:bg-blue-700"
               >
                 <FaShoppingCart />
 
@@ -204,7 +189,7 @@ export default function ProductDetails() {
 
               <button
                 onClick={handleWishlist}
-                className={`px-6 rounded-xl text-white ${
+                className={`flex items-center justify-center rounded-xl px-6 py-4 text-white shadow-lg transition-all duration-300 hover:-translate-y-1 ${
                   isInWishlist(product.id)
                     ? "bg-red-500"
                     : "bg-gray-500"
@@ -212,104 +197,85 @@ export default function ProductDetails() {
               >
                 <FaHeart />
               </button>
-              
-
             </div>
-            <div className="flex gap-5 mt-12">
-
-  <button>
-    Add To Cart
-  </button>
-
-  <button>
-    <FaHeart />
-  </button>
-
-</div>
-
-{/* Specifications */}
-
-<div className="mt-12">
-
-  <h2 className="text-2xl font-bold mb-6">
-    Specifications
-  </h2>
-
-  <div className="grid grid-cols-2 gap-4">
-
-    {Object.entries(product.specifications).map(
-      ([key, value]) => (
-
-        <div
-          key={key}
-          className="bg-gray-100 rounded-xl p-4"
-        >
-          <h3 className="font-semibold">
-            {key}
-          </h3>
-
-          <p className="text-gray-600 mt-1">
-            {value}
-          </p>
-        </div>
-
-      )
-    )}
-
-  </div>
-
-</div>
-
-{/* Specifications */}
-
-<div className="mt-12">
-
-   ...
-
-</div>
-
-{/* Delivery & Warranty */}
-
-<div className="grid md:grid-cols-3 gap-4 mt-12">
-
-  <div className="bg-blue-50 rounded-xl p-5 text-center">
-    <h3 className="font-bold">
-      🚚 Free Delivery
-    </h3>
-
-    <p className="text-sm mt-2">
-      Delivery in 3–5 business days.
-    </p>
-  </div>
-
-  <div className="bg-green-50 rounded-xl p-5 text-center">
-    <h3 className="font-bold">
-      🛡 1 Year Warranty
-    </h3>
-
-    <p className="text-sm mt-2">
-      Manufacturer warranty included.
-    </p>
-  </div>
-
-  <div className="bg-orange-50 rounded-xl p-5 text-center">
-    <h3 className="font-bold">
-      ↩ 7-Day Replacement
-    </h3>
-
-    <p className="text-sm mt-2">
-      Hassle-free replacement policy.
-    </p>
-  </div>
-
-</div>
-
           </motion.div>
-
         </div>
 
-      </div>
+        <motion.div
+          variants={fadeUp}
+          initial="hidden"
+          whileInView="visible"
+          transition={{ duration: 0.55 }}
+          viewport={{ once: true, amount: 0.2 }}
+          className="mt-14 sm:mt-16"
+        >
+          <h2 className="mb-6 text-2xl font-bold text-slate-900 dark:text-white">
+            Specifications
+          </h2>
 
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {Object.entries(product.specifications).map(([key, value]) => (
+              <div
+                key={key}
+                className="rounded-2xl bg-gray-100 p-5 transition hover:-translate-y-1 hover:shadow-lg dark:bg-slate-800"
+              >
+                <h3 className="font-semibold text-slate-900 dark:text-white">
+                  {key}
+                </h3>
+
+                <p className="mt-1 text-gray-600 dark:text-gray-300">
+                  {value}
+                </p>
+              </div>
+            ))}
+          </div>
+        </motion.div>
+
+        <motion.div
+          variants={fadeUp}
+          initial="hidden"
+          whileInView="visible"
+          transition={{ duration: 0.55, delay: 0.1 }}
+          viewport={{ once: true, amount: 0.2 }}
+          className="mt-12 grid gap-4 md:grid-cols-3"
+        >
+          {[
+            {
+              title: "Free Delivery",
+              text: "Delivery in 3-5 business days.",
+              icon: "🚚",
+              className: "bg-blue-50 dark:bg-blue-950/40",
+            },
+            {
+              title: "1 Year Warranty",
+              text: "Manufacturer warranty included.",
+              icon: "🛡",
+              className: "bg-green-50 dark:bg-green-950/40",
+            },
+            {
+              title: "7-Day Replacement",
+              text: "Hassle-free replacement policy.",
+              icon: "↩",
+              className: "bg-orange-50 dark:bg-orange-950/40",
+            },
+          ].map((item) => (
+            <div
+              key={item.title}
+              className={`${item.className} rounded-2xl p-6 text-center transition hover:-translate-y-1 hover:shadow-lg`}
+            >
+              <div className="text-4xl">{item.icon}</div>
+
+              <h3 className="mt-4 font-bold text-slate-900 dark:text-white">
+                {item.title}
+              </h3>
+
+              <p className="mt-2 text-sm text-gray-600 dark:text-gray-300">
+                {item.text}
+              </p>
+            </div>
+          ))}
+        </motion.div>
+      </div>
     </section>
   );
 }

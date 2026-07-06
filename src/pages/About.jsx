@@ -6,7 +6,7 @@ export default function About() {
 
       {/* Hero */}
 
-      <section className="max-w-7xl mx-auto px-6 py-20">
+      <section className="max-w-7xl mx-auto px-6 py-16 sm:py-20">
 
         <motion.div
           initial={{ opacity: 0, y: 40 }}
@@ -16,7 +16,7 @@ export default function About() {
           className="text-center"
         >
 
-          <h1 className="text-5xl font-bold dark:text-white">
+          <h1 className="text-4xl font-bold dark:text-white sm:text-5xl">
             About ElectroHub
           </h1>
 
@@ -34,9 +34,9 @@ export default function About() {
 
             {/* Our Story */}
 
-      <section className="max-w-7xl mx-auto px-6 py-20">
+      <section className="max-w-7xl mx-auto px-6 py-16 sm:py-20">
 
-        <div className="grid lg:grid-cols-2 gap-16 items-center">
+        <div className="grid gap-10 lg:grid-cols-2 lg:gap-16 items-center">
 
           {/* Image */}
 
@@ -47,7 +47,7 @@ export default function About() {
             viewport={{ once: true }}
             src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=900"
             alt="Electronics"
-            className="rounded-3xl shadow-2xl w-full h-[450px] object-cover"
+            className="h-72 w-full rounded-3xl object-cover shadow-2xl sm:h-[450px]"
           />
 
           {/* Text */}
@@ -63,7 +63,7 @@ export default function About() {
               Our Story
             </span>
 
-            <h2 className="text-4xl font-bold mt-4 dark:text-white">
+            <h2 className="mt-4 text-3xl font-bold dark:text-white sm:text-4xl">
               Technology That Fits Every Lifestyle
             </h2>
 
@@ -91,11 +91,11 @@ export default function About() {
 
       {/* Why Choose Us */}
 
-<section className="max-w-7xl mx-auto px-6 py-20">
+<section className="max-w-7xl mx-auto px-6 py-16 sm:py-20">
 
   <div className="text-center">
 
-    <h2 className="text-4xl font-bold dark:text-white">
+    <h2 className="text-3xl font-bold dark:text-white sm:text-4xl">
       Why Choose ElectroHub?
     </h2>
 
@@ -106,7 +106,7 @@ export default function About() {
 
   </div>
 
-  <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8 mt-16">
+  <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4 lg:gap-8 mt-12 sm:mt-16">
 
     {[
       {
@@ -173,7 +173,7 @@ export default function About() {
 </section>
 {/* Statistics */}
 
-<section className="bg-blue-600 py-20 mt-10">
+<section className="bg-blue-600 py-16 sm:py-20 mt-10">
 
   <div className="max-w-7xl mx-auto px-6">
 
@@ -185,7 +185,7 @@ export default function About() {
       className="text-center"
     >
 
-      <h2 className="text-4xl font-bold text-white">
+      <h2 className="text-3xl font-bold text-white sm:text-4xl">
         Trusted by Thousands
       </h2>
 
@@ -196,7 +196,7 @@ export default function About() {
 
     </motion.div>
 
-    <div className="grid grid-cols-2 lg:grid-cols-4 gap-8 mt-16">
+    <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8 mt-12 sm:mt-16">
 
       {[
         {
@@ -240,7 +240,7 @@ export default function About() {
           "
         >
 
-          <h3 className="text-5xl font-extrabold text-white">
+          <h3 className="text-4xl font-extrabold text-white sm:text-5xl">
             {item.number}
           </h3>
 
@@ -260,7 +260,7 @@ export default function About() {
 
 {/* Mission & Vision */}
 
-<section className="max-w-7xl mx-auto px-6 py-20">
+<section className="max-w-7xl mx-auto px-6 py-16 sm:py-20">
 
   <motion.div
     initial={{ opacity: 0 }}
@@ -270,7 +270,7 @@ export default function About() {
     className="text-center"
   >
 
-    <h2 className="text-4xl font-bold dark:text-white">
+    <h2 className="text-3xl font-bold dark:text-white sm:text-4xl">
       Our Mission & Vision
     </h2>
 
@@ -281,7 +281,7 @@ export default function About() {
 
   </motion.div>
 
-  <div className="grid md:grid-cols-2 gap-10 mt-16">
+  <div className="grid gap-8 md:grid-cols-2 md:gap-10 mt-12 sm:mt-16">
 
     {/* Mission */}
 
@@ -304,7 +304,7 @@ export default function About() {
 
       <div className="bg-blue-600 p-6">
 
-        <h3 className="text-3xl font-bold text-white">
+        <h3 className="text-2xl font-bold text-white sm:text-3xl">
           🎯 Our Mission
         </h3>
 
@@ -344,7 +344,7 @@ export default function About() {
 
       <div className="bg-indigo-600 p-6">
 
-        <h3 className="text-3xl font-bold text-white">
+        <h3 className="text-2xl font-bold text-white sm:text-3xl">
           🚀 Our Vision
         </h3>
 
