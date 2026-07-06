@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { motion } from "framer-motion";
 import { toast } from "react-toastify";
 
 export default function Newsletter() {
@@ -26,39 +27,44 @@ export default function Newsletter() {
   };
 
   return (
-    <section className="py-20 bg-slate-900 text-white">
-      <div className="max-w-4xl mx-auto px-6 text-center">
+    <section className="relative overflow-hidden bg-slate-900 py-16 text-white sm:py-20">
+      <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-blue-400 to-transparent" />
 
-        <h2 className="text-4xl font-bold">
+      <motion.div
+        initial={{ opacity: 0, y: 24 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.55 }}
+        viewport={{ once: true }}
+        className="mx-auto max-w-4xl px-6 text-center"
+      >
+        <h2 className="text-3xl font-bold sm:text-4xl">
           Stay Updated
         </h2>
 
-        <p className="text-gray-300 mt-4">
+        <p className="mx-auto mt-4 max-w-2xl text-gray-300">
           Subscribe to receive the latest product launches,
           exclusive offers and exciting discounts.
         </p>
 
         <form
           onSubmit={handleSubscribe}
-          className="mt-10 flex flex-col md:flex-row gap-4"
+          className="mx-auto mt-10 flex max-w-3xl flex-col gap-4 sm:flex-row"
         >
           <input
             type="email"
             placeholder="Enter your email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            className="flex-1 px-5 py-4 rounded-xl text-black outline-none"
+            className="min-w-0 flex-1 rounded-xl px-5 py-4 text-black outline-none ring-1 ring-transparent transition focus:ring-2 focus:ring-blue-400"
           />
 
           <button
-            className="bg-blue-600 hover:bg-blue-700 px-8 py-4 rounded-xl font-semibold transition"
+            className="rounded-xl bg-blue-600 px-8 py-4 font-semibold transition-all duration-300 hover:-translate-y-1 hover:bg-blue-700"
           >
             Subscribe
           </button>
-
         </form>
-
-      </div>
+      </motion.div>
     </section>
   );
 }

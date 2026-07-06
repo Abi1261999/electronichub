@@ -20,19 +20,17 @@ export default function FilterSidebar({
   setSelectedPrice,
 }) {
   return (
-    <div className="bg-white shadow-lg rounded-2xl p-6 space-y-8">
-
-      {/* Categories */}
+    <aside className="h-fit rounded-2xl bg-white p-6 shadow-lg dark:bg-slate-800">
       <div>
-        <h2 className="text-xl font-bold mb-4">
+        <h2 className="mb-4 text-xl font-bold text-slate-900 dark:text-white">
           Categories
         </h2>
 
-        <div className="space-y-3">
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-1">
           {categories.map((category) => (
             <label
               key={category}
-              className="flex items-center gap-3 cursor-pointer"
+              className="flex cursor-pointer items-center gap-3 rounded-xl px-3 py-2 transition hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-slate-700"
             >
               <input
                 type="radio"
@@ -48,17 +46,16 @@ export default function FilterSidebar({
         </div>
       </div>
 
-      {/* Price */}
-      <div>
-        <h2 className="text-xl font-bold mb-4">
+      <div className="mt-8">
+        <h2 className="mb-4 text-xl font-bold text-slate-900 dark:text-white">
           Price
         </h2>
 
-        <div className="space-y-3">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-1">
           {prices.map((price) => (
             <label
               key={price}
-              className="flex items-center gap-3 cursor-pointer"
+              className="flex cursor-pointer items-center gap-3 rounded-xl px-3 py-2 transition hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-slate-700"
             >
               <input
                 type="radio"
@@ -73,7 +70,6 @@ export default function FilterSidebar({
           ))}
         </div>
       </div>
-
-    </div>
+    </aside>
   );
 }

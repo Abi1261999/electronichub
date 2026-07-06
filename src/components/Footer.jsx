@@ -10,11 +10,11 @@ import {
 
 export default function Footer() {
   return (
-    <footer className="bg-slate-900 text-white mt-20">
+    <footer className="bg-slate-950 text-white">
 
-      <div className="max-w-7xl mx-auto px-6 py-16">
+      <div className="mx-auto max-w-7xl px-6 py-14 sm:py-16">
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-5 gap-10">
+        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-5">
 
           {/* Brand */}
 
@@ -30,7 +30,7 @@ export default function Footer() {
 
             </h2>
 
-            <p className="text-gray-400 mt-5 leading-7">
+            <p className="mt-5 max-w-md text-gray-400 leading-7">
 
               Discover premium smartwatches,
               earbuds, headphones and speakers
@@ -120,12 +120,13 @@ export default function Footer() {
               Newsletter
             </h3>
 
-            <div className="flex">
+            <div className="flex min-w-0">
 
               <input
                 type="email"
                 placeholder="Your Email"
                 className="
+                min-w-0
                 flex-1
                 px-4
                 py-3
@@ -151,13 +152,13 @@ export default function Footer() {
 
             <div className="flex gap-4 mt-8 text-xl">
 
-              <FaFacebook className="cursor-pointer hover:text-blue-500 transition" />
+              <FaFacebook className="cursor-pointer transition hover:-translate-y-1 hover:text-blue-500" />
 
-              <FaInstagram className="cursor-pointer hover:text-pink-500 transition" />
+              <FaInstagram className="cursor-pointer transition hover:-translate-y-1 hover:text-pink-500" />
 
-              <FaTwitter className="cursor-pointer hover:text-sky-400 transition" />
+              <FaTwitter className="cursor-pointer transition hover:-translate-y-1 hover:text-sky-400" />
 
-              <FaLinkedin className="cursor-pointer hover:text-blue-400 transition" />
+              <FaLinkedin className="cursor-pointer transition hover:-translate-y-1 hover:text-blue-400" />
 
             </div>
 
@@ -167,13 +168,13 @@ export default function Footer() {
 
         <hr className="border-slate-700 my-10" />
 
-        <div className="flex flex-col md:flex-row justify-between items-center text-gray-400">
+        <div className="flex flex-col items-center justify-between gap-4 text-center text-gray-400 md:flex-row md:text-left">
 
           <p>
             © 2026 ElectroHub. All Rights Reserved.
           </p>
 
-          <div className="flex gap-6 mt-4 md:mt-0">
+          <div className="flex flex-wrap justify-center gap-6">
 
             <a href="#">Privacy Policy</a>
 
